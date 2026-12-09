@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests airflow
+      - run: uv run ruff format --check src tests airflow
+
+  # The whole pipeline on the recorded HSL sample: bronze -> silver -> live gold -> dbt v2
+  # build (models + tests) -> quality gate. Any failed dbt test or quality check fails CI.
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DBT_ALLOW_EXPERIMENTAL_ADAPTERS: "true"
+      SPARK_DRIVER_MEMORY: 4g
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - name: Install dbt v2 (Rust engine)
+        run: uv tool install "dbt==2.0.17"
+      - name: Cache Spark packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.ivy2.5.2
+          key: ivy-${{ hashFiles('uv.lock', 'src/fleet_lakehouse/spark.py') }}
+      # Resolves the Delta/Kafka jars; the Thrift server needs them on the class path from
+      # the start, which only works once they are in the Ivy cache.
+      - name: Warm up Spark
+        run: uv run python -m fleet_lakehouse.spark
+      - name: Unit tests
+        run: uv run pytest -q
+      - name: End-to-end on the recorded sample
+        run: uv run fleet-lakehouse run-all --fixture
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [terraform/local, terraform/aws]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+        working-directory: ${{ matrix.dir }}
+      - run: terraform init -backend=false -input=false
+        working-directory: ${{ matrix.dir }}
+      - run: terraform validate
+        working-directory: ${{ matrix.dir }}
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose config --quiet
+      - name: Build the image
+        run: docker build -f docker/Dockerfile -t fleet-lakehouse:dev .
