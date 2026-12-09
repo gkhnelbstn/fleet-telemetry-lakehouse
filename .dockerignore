@@ -1,0 +1,10 @@
+.git
+.venv
+data
+**/__pycache__
+dbt/target
+dbt/logs
+dbt/dbt_packages
+terraform/**/.terraform
+terraform/**/*.tfstate*
+*.log
