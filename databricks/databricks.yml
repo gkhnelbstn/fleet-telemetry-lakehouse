@@ -1,0 +1,92 @@
+# Databricks Asset Bundle: the same code on Databricks with Unity Catalog.
+#
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev && databricks bundle run hsl_lakehouse -t dev
+#
+# What changes on Databricks (see config.py): LAKEHOUSE_CATALOG makes every table a
+# Unity Catalog managed table (catalog.schema.table, no paths), get_spark() reuses the
+# cluster's session, and dbt uses the `databricks` target in dbt/profiles.yml.
+# Landing data comes from a Unity Catalog volume the bridge writes to.
+#
+# Not run in CI: it needs a workspace. Written against the bundle schema, deploy untested.
+
+bundle:
+  name: fleet-telemetry-lakehouse
+
+include: []
+
+variables:
+  catalog:
+    default: fleet
+  landing_volume:
+    default: /Volumes/fleet/landing/hfp
+
+artifacts:
+  fleet_lakehouse:
+    type: whl
+    path: ..
+    build: uv build --wheel
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+
+resources:
+  jobs:
+    hsl_lakehouse:
+      name: hsl-lakehouse-${bundle.target}
+      schedule:
+        quartz_cron_expression: "0 0 * * * ?" # hourly
+        timezone_id: Europe/Helsinki
+        pause_status: PAUSED
+      environments:
+        - environment_key: default
+          spec:
+            client: "3"
+            dependencies:
+              - ../dist/*.whl
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: bronze
+          environment_key: default
+          python_wheel_task:
+            package_name: fleet_lakehouse
+            entry_point: fleet-lakehouse
+            parameters: ["bronze"]
+        - task_key: silver
+          depends_on: [{ task_key: bronze }]
+          environment_key: default
+          python_wheel_task:
+            package_name: fleet_lakehouse
+            entry_point: fleet-lakehouse
+            parameters: ["silver"]
+        - task_key: live_route_delay
+          depends_on: [{ task_key: silver }]
+          environment_key: default
+          python_wheel_task:
+            package_name: fleet_lakehouse
+            entry_point: fleet-lakehouse
+            parameters: ["activity"]
+        - task_key: gold_dbt
+          depends_on: [{ task_key: live_route_delay }]
+          dbt_task:
+            project_directory: ../dbt
+            profiles_directory: ../dbt
+            commands:
+              - dbt build --target databricks
+          environment_key: default
+        - task_key: quality
+          depends_on: [{ task_key: gold_dbt }]
+          environment_key: default
+          python_wheel_task:
+            package_name: fleet_lakehouse
+            entry_point: fleet-lakehouse
+            parameters: ["check"]
+      # Every task reads its settings from the environment.
+      # LAKEHOUSE_CATALOG=${var.catalog}, LAKEHOUSE_ROOT="" (managed tables),
+      # LANDING_DIR=${var.landing_volume}; set them in the workspace's job environment.
