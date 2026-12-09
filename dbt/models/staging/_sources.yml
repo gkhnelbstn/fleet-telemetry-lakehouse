@@ -1,0 +1,54 @@
+version: 2
+
+sources:
+  - name: silver
+    description: Validated, de-duplicated tables written by the Spark jobs.
+    schema: silver
+    tables:
+      - name: stop_events
+        description: HSL HFP arrivals, departures, door and pass-by events. One row per event_id.
+        config:
+          loaded_at_field: ingest_ts
+          # Checked by `dbt source freshness` in the live Airflow DAG, not on the sample.
+          freshness:
+            warn_after: {count: 15, period: minute}
+            error_after: {count: 60, period: minute}
+        columns:
+          - name: event_id
+            data_tests: [unique, not_null]
+          - name: event_type
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["ARR", "DEP", "ARS", "PDE", "PAS", "DOO", "DOC"]
+      - name: vehicle_positions
+        description: HSL HFP vehicle positions (VP), thinned at ingest.
+        config:
+          loaded_at_field: ingest_ts
+        columns:
+          - name: event_id
+            data_tests: [unique, not_null]
+      - name: quarantine
+        description: HFP messages that failed a silver rule.
+      - name: stops
+        description: Current HSL stops from GTFS.
+        columns:
+          - name: stop_id
+            data_tests: [unique, not_null]
+      - name: routes
+        description: Current HSL routes from GTFS.
+        columns:
+          - name: route_id
+            data_tests: [unique, not_null]
+
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: hfp_raw
+        description: HFP messages as received.
+
+  - name: gold_streaming
+    description: Tables written by Spark Structured Streaming in the gold layer.
+    schema: gold
+    tables:
+      - name: route_delay_5min

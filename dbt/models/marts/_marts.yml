@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_stop
+    description: HSL stops (GTFS).
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+
+  - name: dim_route
+    description: HSL routes (GTFS).
+    columns:
+      - name: route_id
+        data_tests: [unique, not_null]
+
+  - name: fct_stop_departures
+    description: >
+      One row per journey and stop with a departure, with the delay against the timetable.
+      Incremental (Delta MERGE) with a late-data look-back.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: ["journey_id", "stop_id"]
+    columns:
+      - name: journey_id
+        data_tests: [not_null]
+      - name: stop_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_stop')
+                field: stop_id
+              config:
+                severity: warn
+      - name: departure_delay_s
+        description: Seconds after the scheduled departure (negative = early).
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: -1800
+                max_value: 7200
+              config:
+                severity: warn
+      - name: doors_open_s
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1800
+
+  - name: fct_segment_runs
+    description: One row per run between two consecutive stops of a journey.
+    columns:
+      - name: run_s
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 7200
+
+  - name: mart_segment_hotspots
+    description: Stop-to-stop segments ranked by the delay buses gain on them.
+
+  - name: mart_route_punctuality
+    description: On-time, late and early shares per route, direction and local hour.
+    columns:
+      - name: on_time_share
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: fct_headways
+    description: Actual against scheduled headway between consecutive buses at a stop.
+
+  - name: mart_bunching
+    description: How often buses of a route bunch, per direction.
+    columns:
+      - name: bunched_share
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: mart_route_delay_hourly
+    description: Hourly roll-up of the streaming 5-minute route delay table.

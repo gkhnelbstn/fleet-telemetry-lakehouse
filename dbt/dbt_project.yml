@@ -1,0 +1,32 @@
+name: fleet_gold
+version: "0.1.0"
+config-version: 2
+profile: fleet_lakehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # A departure counts as on time from 1 minute early to 3 minutes late. This project's
+  # definition; set it with --vars to match another operator's.
+  on_time_early_s: 60
+  on_time_late_s: 180
+  # A headway shorter than this share of the scheduled one means two buses bunched.
+  bunching_ratio: 0.25
+  # A segment needs this many observed runs before it is ranked as a hotspot.
+  hotspot_min_runs: 3
+  # Incremental models re-process this many operating days back, so late events land.
+  late_data_lookback_days: 1
+
+models:
+  fleet_gold:
+    +file_format: delta
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

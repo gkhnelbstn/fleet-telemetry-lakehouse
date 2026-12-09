@@ -1,0 +1,31 @@
+# dbt v2 profiles. No secrets here: everything comes from environment variables.
+fleet_lakehouse:
+  target: local
+  outputs:
+    # Spark over Thrift. `fleet-lakehouse gold` starts the Thrift server inside the
+    # pipeline's own SparkSession, so dbt shares its catalog and Delta settings.
+    local:
+      type: spark
+      method: thrift
+      host: "{{ env_var('SPARK_THRIFT_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('SPARK_THRIFT_PORT', '10000') | as_number }}"
+      auth: NOSASL
+      schema: gold
+
+    # docker compose: the `spark` service serves SQL over Thrift (fleet-lakehouse serve).
+    docker:
+      type: spark
+      method: thrift
+      host: "{{ env_var('SPARK_THRIFT_HOST', 'spark') }}"
+      port: "{{ env_var('SPARK_THRIFT_PORT', '10000') | as_number }}"
+      auth: NOSASL
+      schema: gold
+
+    # The same models on Databricks (Unity Catalog). Not exercised in CI: needs a workspace.
+    databricks:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST', 'not-set.cloud.databricks.com') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH', '/sql/1.0/warehouses/not-set') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN', 'not-set') }}"
+      catalog: "{{ env_var('LAKEHOUSE_CATALOG', 'fleet') }}"
+      schema: gold
