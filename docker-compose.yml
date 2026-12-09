@@ -1,0 +1,124 @@
+# The whole platform on one machine, live:
+#
+#   HSL MQTT --> ingest (bridge) --> Kafka --> spark (bronze/silver/live gold streams,
+#   Delta on S3) --> Thrift SQL --> airflow (dbt v2 gold, hourly)
+#
+#   docker compose build && docker compose up -d
+#
+# UIs:  Airflow http://localhost:8080   Spark http://localhost:4040
+#       SeaweedFS (S3 files) http://localhost:8888   SQL: Thrift on localhost:10000
+# Needs about 8 GB of RAM for Docker.
+
+x-lakehouse-env: &lakehouse-env
+  LAKEHOUSE_SOURCE: kafka
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  LAKEHOUSE_ROOT: s3a://lakehouse
+  S3_ENDPOINT: http://seaweedfs:8333
+  AWS_ACCESS_KEY_ID: lakehouse
+  AWS_SECRET_ACCESS_KEY: lakehouse-secret
+  METASTORE_DIR: /opt/lakehouse/metastore
+  LANDING_DIR: /opt/lakehouse/data/landing
+
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false" # topics come from Terraform
+    ports: ["29092:29092"]
+    volumes: [kafka:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null"]
+      interval: 10s
+      retries: 12
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: server -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -filer
+    ports: ["8333:8333", "8888:8888"]
+    volumes:
+      - seaweedfs:/data
+      - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8333/healthz"]
+      interval: 5s
+      retries: 24
+
+  terraform:
+    image: hashicorp/terraform:1.17
+    working_dir: /tf
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        terraform init -input=false -backend-config=path=/state/terraform.tfstate
+        && terraform apply -auto-approve -input=false
+    volumes:
+      - ./terraform/local:/tf
+      - terraform:/state
+    environment:
+      TF_DATA_DIR: /state/.terraform # providers and state stay out of the repo
+    depends_on:
+      kafka: { condition: service_healthy }
+      seaweedfs: { condition: service_healthy }
+
+  ingest:
+    image: fleet-lakehouse:dev
+    build: { context: ., dockerfile: docker/Dockerfile }
+    entrypoint: ["/opt/lakehouse/.venv/bin/fleet-lakehouse"]
+    command: ["ingest-live", "--sink", "kafka"]
+    environment: *lakehouse-env
+    restart: unless-stopped
+    depends_on:
+      terraform: { condition: service_completed_successfully }
+
+  spark:
+    image: fleet-lakehouse:dev
+    entrypoint: ["/opt/lakehouse/.venv/bin/fleet-lakehouse"]
+    command: ["serve"]
+    environment:
+      <<: *lakehouse-env
+      SPARK_DRIVER_MEMORY: 3g
+    ports: ["4040:4040", "10000:10000"]
+    volumes: [metastore:/opt/lakehouse/metastore]
+    restart: unless-stopped
+    depends_on:
+      terraform: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/10000'"]
+      interval: 15s
+      start_period: 120s
+      retries: 20
+
+  airflow:
+    image: fleet-lakehouse:dev
+    command: standalone
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/lakehouse/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true" # local demo: no login
+      DBT_TARGET: docker
+      SPARK_THRIFT_HOST: spark
+      SPARK_THRIFT_PORT: "10000"
+      DBT_ALLOW_EXPERIMENTAL_ADAPTERS: "true"
+    ports: ["8080:8080"]
+    volumes:
+      - ./airflow/dags:/opt/lakehouse/airflow/dags:ro
+      - airflow:/opt/airflow
+    depends_on:
+      spark: { condition: service_healthy }
+
+volumes:
+  kafka:
+  seaweedfs:
+  terraform:
+  metastore:
+  airflow:
