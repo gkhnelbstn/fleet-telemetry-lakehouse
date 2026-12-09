@@ -1,0 +1,147 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url
+1020,HSL,20,Eira-Kamppi-Munkkivuori,,702,http://aikataulut.hsl.fi/linjat/fi/h20.html
+1021,HSL,21,Kamppi-Ruoholahti (M)-Vattuniemi-Lauttasaari (M),,701,http://aikataulut.hsl.fi/linjat/fi/21bx.html
+1022B,HSL,22B,Lauttasaari (M)-Katajaharju,,701,http://aikataulut.hsl.fi/linjat/fi/b22B.html
+1023,HSL,23,Rautatientori-Pasila-Pirkkola,,701,http://aikataulut.hsl.fi/linjat/fi/b23.html
+1025,HSL,25,Kamppi-Pajamäki,,701,http://aikataulut.hsl.fi/linjat/fi/b25.html
+1030,HSL,30,Eira-Kamppi-Munkkiniemi-Konala-Malminkartano-Myyrmäki,,702,https://www.hsl.fi/sites/default/files/uploads/h30_0.pdf
+1037,HSL,37,Kamppi-Konala-Malminkartano-Honkasuo-Myyrmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b37.html
+1040,HSL,40,Elielinaukio-Haaga-Kannelmäki,,702,http://aikataulut.hsl.fi/linjat/fi/b40.html
+1041,HSL,41,Kamppi-Pohjois-Haagan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b41.html
+1042,HSL,42,Kamppi-Maununneva-Kannelmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b42.html
+1052,HSL,52,Kuninkaantammi-Kannelmäki-Huopalahti-Munkkivuori-Otaniemi,,701,http://aikataulut.hsl.fi/linjat/fi/b52.html
+1055,HSL,55,Rautatientori-Koskela,,701,http://aikataulut.hsl.fi/linjat/fi/b55.html
+1056,HSL,56,Kalasatama(M)-Käpylä-Kannelmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b56.html
+1057,HSL,57,Kontula(M) - Viikki - Koskela - Ruskeasuo - Munkkiniemi,,701,http://aikataulut.hsl.fi/linjat/fi/b57.html
+1059,HSL,59,Herttoniemi(M)-Kalasatama(M)-Pasila-Konala-Malminkartano,,701,http://aikataulut.hsl.fi/linjat/fi/b59.html
+1061,HSL,61,Rautatientori-Pukinmäki-Tapaninkylä,,701,http://aikataulut.hsl.fi/linjat/fi/b61.html
+1063,HSL,63,Kamppi-Ruskeasuo-Maunula-Paloheinä,,701,http://aikataulut.hsl.fi/linjat/fi/b63.html
+1064,HSL,64,Rautatientori-Oulunkylä-Itä-Pakila,,701,http://aikataulut.hsl.fi/linjat/fi/b64.html
+1065,HSL,65,Rautatientori-Käpylä-Veräjälaakso,,701,http://aikataulut.hsl.fi/linjat/fi/h65.html
+1066,HSL,66,Rautatientori-Maunula-Länsi-Pakila-Paloheinä,,701,http://aikataulut.hsl.fi/linjat/fi/b66.html
+1067,HSL,67,Rautatientori-Maunula-Pakila-Torpparinmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b67.html
+1069,HSL,69,Kamppi-Pasila-Käpylä-Malmi-Jakomäki,,701,http://aikataulut.hsl.fi/linjat/fi/b69.html
+1071,HSL,71,Rautatientori-Pihlajisto-Pihlajamäki-Malmi,,701,http://aikataulut.hsl.fi/linjat/fi/b71.html
+1073,HSL,73,Hakaniemi-Malmi-Puistolan as.-Ala-Tikkurila,,701,http://aikataulut.hsl.fi/linjat/fi/b73.html
+1074,HSL,74,Hakaniemi-Malmi-Tapanila-Puistola-Heikinlaakso,,701,http://aikataulut.hsl.fi/linjat/fi/b74.html
+1075,HSL,75,Rautatientori-Jakomäki-Puistolan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b75.html
+1077,HSL,77,Rautatientori-Tattarisuo-Jakomäki,,701,http://aikataulut.hsl.fi/linjat/fi/h77.html
+1078,HSL,78,Rautatientori-Viikki-Latokartano,,701,http://aikataulut.hsl.fi/linjat/fi/b78.html
+1078N,HSL,78N,Rautatientori-Viikki-Latokartano,,701,http://aikataulut.hsl.fi/linjat/fi/b78N.html
+1079,HSL,79,Herttoniemi (M)-Latokartano-Malmi-Siltamäki-Puistolan asem,,701,http://aikataulut.hsl.fi/linjat/fi/b79.html
+1080,HSL,80,Herttoniemi(M)-Roihuvuori-Itäkeskus(M),,701,http://aikataulut.hsl.fi/linjat/fi/b80.html
+1081,HSL,81,Kulosaari-Herttoniemi(M)-Länsi-Herttoniemi,,701,http://aikataulut.hsl.fi/linjat/fi/b81.html
+1082B,HSL,82B,Herttoniemi (M)-Tammisalo-Roihuvuori-Itäkeskus(M),,701,http://aikataulut.hsl.fi/linjat/fi/h82_82b.html
+1084,HSL,84,Herttoniemi(M)-Gunillankallio,,701,http://aikataulut.hsl.fi/linjat/fi/b84.html
+1085K,HSL,85K,Herttoniemi(M)-Yliskylä-Jollas,,701,http://aikataulut.hsl.fi/linjat/fi/b85K.html
+1086,HSL,86,Herttoniemi(M)-Santahamina,,701,http://aikataulut.hsl.fi/linjat/fi/b86.html
+1086K,HSL,86K,Herttoniemi (M)-Laajasalo-Santahamina,,701,http://aikataulut.hsl.fi/linjat/fi/b86K.html
+1087,HSL,87,Herttoniemi(M) - Kruunuvuorenranta,,701,http://aikataulut.hsl.fi/linjat/fi/b87.html
+1088,HSL,88,Herttoniemi(M) - Kaitalahti,,701,http://aikataulut.hsl.fi/linjat/fi/b88.html
+1090,HSL,90,Vuosaari (M)-Aurinkolahti-Vuosaaren satama,,701,http://aikataulut.hsl.fi/linjat/fi/b90.html
+1092,HSL,92,Itäkeskus(M)-Myllypuro,,701,http://aikataulut.hsl.fi/linjat/fi/b92.html
+1094,HSL,94,Itäkeskus(M)-Porttitie-Kontula(M)-Kontulankaari,,701,http://aikataulut.hsl.fi/linjat/fi/h94.html
+1094A,HSL,94A,Kotikonnuntie-Kontula(M)-Kivikko-Kontula(M),,701,http://aikataulut.hsl.fi/linjat/fi/h94a.html
+1095,HSL,95,Itäkeskus(M)-Mellunmäki(M)-Kontula(M)-Keinutie,,701,http://aikataulut.hsl.fi/linjat/fi/b95.html
+1096,HSL,96,Vuosaari(M)-Porslahdentie,,701,http://aikataulut.hsl.fi/linjat/fi/b96.html
+1097V,HSL,97V,Itäkeskus(M)-Puotila-Vartioharju-Mellunmäki(M),,701,http://aikataulut.hsl.fi/linjat/fi/h97_97v.html
+1098,HSL,98,Itäkeskus(M)-Marjaniemi-Rastila(M),,701,http://aikataulut.hsl.fi/linjat/fi/b98.html
+1500,HSL,500,Itäkeskus(M)-Pasila-Munkkivuori,,702,http://aikataulut.hsl.fi/linjat/fi/b500.html
+1506,HSL,506,Myllypuro(M)-Viikki-Kumpula-Pasila-Ruskeasuo,,701,http://aikataulut.hsl.fi/linjat/fi/b506.html
+1831K,HSL,831K,Itäkeskus(M)-Östersundom-Karhusaari-Landbo,,701,http://aikataulut.hsl.fi/linjat/fi/b831K.html
+2105,HSL,105,Hietalahti-Lauttasaari(M)-Haukilahti-Niittykumpu (M)-Mankkaa,,701,http://aikataulut.hsl.fi/linjat/fi/b105.html
+2111,HSL,111,Otaniemi-Tapiola (M)-Westend-Matinkylä (M),,701,http://aikataulut.hsl.fi/linjat/fi/b111.html
+2113,HSL,113,Tapiola (M)-Laajalahti-Leppävaara,,701,http://aikataulut.hsl.fi/linjat/fi/b113.html
+2114,HSL,114,Matinkylä (M)-Urheilupuisto (M)-Mankkaa-Kilo-Leppävaara,,701,http://aikataulut.hsl.fi/linjat/fi/b114.html
+2118,HSL,118,Tapiola (M)-Urheilupuisto (M)-Suurpelto-Espoon keskus,,701,http://aikataulut.hsl.fi/linjat/fi/b118.html
+2124,HSL,124,Tapiola (M)-Niittykumpu (M)-Olari-Espoonlahti (M),,701,http://aikataulut.hsl.fi/linjat/fi/b124.html
+2125,HSL,125,Tapiola (M)-Niittykumpu (M)-Olari-Nöykkiö-Espoonlahti (M),,701,http://aikataulut.hsl.fi/linjat/fi/b125.html
+2133,HSL,133,Friisilä-Matinkylä (M)-Henttaa,,701,http://aikataulut.hsl.fi/linjat/fi/b133.html
+2158,HSL,158,Matinkylä (M)-Nöykkiö-Tillinmäki-Espoonlahti (M),,701,http://aikataulut.hsl.fi/linjat/fi/b158.html
+2159,HSL,159,Matinkylä (M)-Latokaski,,701,http://aikataulut.hsl.fi/linjat/fi/b159.html
+2162,HSL,162,Espoonlahti (M)-Kivenlahti (M)-Saunalahti-Kauklahti,,701,http://aikataulut.hsl.fi/linjat/fi/b162.html
+2163,HSL,163,Suvisaaristo-Espoonlahti (M)-Saunalahti-Kurttila-Kauklahti,,701,http://aikataulut.hsl.fi/linjat/fi/b163.html
+2165,HSL,165,Espoonlahti (M)-Kivenlahti (M)-Saunalahti-Kauklahti,,701,http://aikataulut.hsl.fi/linjat/fi/b165.html
+2200,HSL,200,Elielinaukio-Leppävaara-Espoon keskus,,702,http://aikataulut.hsl.fi/linjat/fi/b200.html
+2202,HSL,202,Vermonniitty-Leppävaara-Helmipöllönmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b202.html
+2213N,HSL,213N,Kamppi-Meilahti-Laajalahti-Suvela-Espoon keskus,,701,http://aikataulut.hsl.fi/linjat/fi/b213N.html
+2214A,HSL,214A,Leppävaara-Karakallio-Jupperi-Lähderanta,,701,http://aikataulut.hsl.fi/linjat/fi/b214A.html
+2224B,HSL,224B,Kauniainen-Espoon keskus-Tuomarila,,701,http://aikataulut.hsl.fi/linjat/fi/b224B.html
+2227,HSL,227,Leppävaara-Kera-Lippajärvi-Jorvi,,701,http://aikataulut.hsl.fi/linjat/fi/b227.html
+2236,HSL,236,Leppävaara-Viherlaakso-Vanhakartano,,701,http://aikataulut.hsl.fi/linjat/fi/b236.html
+2239,HSL,239,Leppävaara-Viherlaakso-Perusmäki-Kalajärvi-Serena,,701,http://aikataulut.hsl.fi/linjat/fi/b239.html
+2242,HSL,242,Espoon keskus-Kauklahti,,701,http://aikataulut.hsl.fi/linjat/fi/b242.html
+2244,HSL,244,Espoon keskus-Nupuri-Brobacka-Siikaniemi,,701,http://aikataulut.hsl.fi/linjat/fi/b244.html
+2245,HSL,245,Espoon keskus-Nuuksionpää,,701,http://aikataulut.hsl.fi/linjat/fi/b245.html
+2246,HSL,246,Espoon keskus-Röylä-Bodom-Espoon keskus,,701,http://aikataulut.hsl.fi/linjat/fi/b246.html
+2247,HSL,247,Espoon keskus-Muurala-Nupuri-Siikaniemi,,701,http://aikataulut.hsl.fi/linjat/fi/b247.html
+2321,HSL,321,Elielinaukio-Jupperi-Vanhakartano,,701,http://aikataulut.hsl.fi/linjat/fi/b321.html
+2345,HSL,345,Elielinaukio-Rinnekoti,,701,http://aikataulut.hsl.fi/linjat/fi/b345.html
+2502,HSL,502,Hakaniemi-Meilahti-Munkkiniemi-Leppävaara,,701,http://aikataulut.hsl.fi/linjat/fi/b502.html
+2510,HSL,510,Herttoniemi (M)-Pasila-Tapiola(M)-Espoonl.(M)-Kivenlahti (M),,702,http://aikataulut.hsl.fi/linjat/fi/b510.html
+2521,HSL,521,Leppävaara-Pähkinärinne-Kalajärvi,,701,http://aikataulut.hsl.fi/linjat/fi/b521.html
+2531,HSL,531,Tiistilä-Matinkylä (M)-Olari-Espoon keskus,,701,http://aikataulut.hsl.fi/linjat/fi/b531.html
+2533,HSL,533,Hyljelahti-Matinkylä (M)-Kauniainen-Järvenperä,,701,http://aikataulut.hsl.fi/linjat/fi/b533.html
+2542,HSL,542,Soukanniemi-Soukka(M)-Espoonl.(M)-Kivenl.(M)-Espoon k.-Jorvi,,701,http://aikataulut.hsl.fi/linjat/fi/b542.html
+2544,HSL,544,Leppävaara-Karamalmi-Kaitaa-Soukka-Espoonlahti-Kivenlahti,,701,http://aikataulut.hsl.fi/linjat/fi/b544.html
+2548,HSL,548,Tapiola (M)-Mankkaa-Kauniainen-Viherlaakso-Jupperi,,701,http://aikataulut.hsl.fi/linjat/fi/b548.html
+2549,HSL,549,Tapiola(M)-Mankkaa-Kauniainen-Jorvi,,701,http://aikataulut.hsl.fi/linjat/fi/b549.html
+2553,HSL,553,Hakunila-Malmi-Maunula-Leppävaara,,701,http://aikataulut.hsl.fi/linjat/fi/b553.html
+2554,HSL,554,Itäkeskus(M)-Leppävaara Tapiola(M)-Westendinasema,,701,http://aikataulut.hsl.fi/linjat/fi/b554.html
+2582,HSL,582,Espoon keskus-Juvanmalmi-Kalajärvi,,701,http://aikataulut.hsl.fi/linjat/fi/b582.html
+4300,HSL,300,Elielinaukio-Myyrmäki,,702,http://aikataulut.hsl.fi/linjat/fi/b300.html
+4311,HSL,311,Kaivoksela-Myyrmäki-Hämeenkylä,,701,http://aikataulut.hsl.fi/linjat/fi/b311.html
+4335,HSL,335,Askisto-Martinlaakso-Louhela-Myyrmäki-Vapaala-Linnainen,,701,http://aikataulut.hsl.fi/linjat/fi/b335.html
+4400,HSL,400,Kamppi-Martinlaakso-Vantaankoski,,702,http://aikataulut.hsl.fi/linjat/fi/b400.html
+4431,HSL,431,Elielinaukio-Kivistö,,701,http://aikataulut.hsl.fi/linjat/fi/b431.html
+4434,HSL,434,Kivistö-Keimolanmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b434.html
+4443,HSL,443,Kivistö-Vestra,,701,http://aikataulut.hsl.fi/linjat/fi/b443.html
+4445,HSL,445,Kivistö-Katriinan sairaala-Reuna,,701,http://aikataulut.hsl.fi/linjat/fi/b445.html
+4522,HSL,522,Leppävaara - Pähkinärinne - Vantaankoski,,701,http://aikataulut.hsl.fi/linjat/fi/b522.html
+4522B,HSL,522B,Leppävaara-Hämevaara,,701,http://aikataulut.hsl.fi/linjat/fi/b522B.html
+4560,HSL,560,Rastila (M)-Vuosaari (M)-Kontula (M)-Malmi-Myyrmäki,,702,http://aikataulut.hsl.fi/linjat/fi/b560.html
+4561,HSL,561,Itäkeskus (M)-Malmi-Aviapolis-Kivistö,,701,http://aikataulut.hsl.fi/linjat/fi/b561.html
+4562,HSL,562,Itäkeskus (M) - Malmi - Aviapolis - Lentoasema,,701,http://aikataulut.hsl.fi/linjat/fi/v562.html
+4570,HSL,570,Mellunmäki(M)-Tikkurila-Pakkala,,702,http://aikataulut.hsl.fi/linjat/fi/b570.html
+4571,HSL,571,Tikkurila-Ylästö-Myyrmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b571.html
+4572,HSL,572,Mellunmäki-Martinlaakso,,701,http://aikataulut.hsl.fi/linjat/fi/b572.html
+4574,HSL,574,Peijas-Ruskeasanta-Aviapolis-Ylästö-Myyrmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b574.html
+4576,HSL,576,Tikkurila-Aviapolis-Seutula-Kivistö,,701,http://aikataulut.hsl.fi/linjat/fi/b576.html
+4587,HSL,587,Mellunmäki-Korso-Vierumäki,,701,http://aikataulut.hsl.fi/linjat/fi/b587.html
+4600,HSL,600,Rautatientori-Kartanonkoski-Lentoasema,,702,http://aikataulut.hsl.fi/linjat/fi/b600.html
+4611,HSL,611,Rautatientori-Siltamäki-Suutarila-Tikkurila,,701,http://aikataulut.hsl.fi/linjat/fi/b611.html
+4619,HSL,619,Tikkurila-Hiekkaharju-Simonsilta,,701,http://aikataulut.hsl.fi/linjat/fi/b619.html
+4623,HSL,623,Hakaniemi-Peijas,,701,http://aikataulut.hsl.fi/linjat/fi/b623.html
+4624,HSL,624,Tikkurila-Ilola-Leinelä-Koivukylä-Havukoski-Päiväkumpu,,701,http://aikataulut.hsl.fi/linjat/fi/b624.html
+4631,HSL,631,Tikkurila-Koivukylä-Korso-Kulomäki,,701,http://aikataulut.hsl.fi/linjat/fi/b631.html
+4711,HSL,711,Hakaniemi-Kuusikko-Tikkurila,,701,http://aikataulut.hsl.fi/linjat/fi/b711.html
+4717,HSL,717,Rautatientori-Jakomäki-Hakunila-Honkanummi-Tikkurila,,701,http://aikataulut.hsl.fi/linjat/fi/b717.html
+4721,HSL,721,Hakaniemi-Honkanummi-Havukoski-Päiväkumpu-Koivukylä,,701,http://aikataulut.hsl.fi/linjat/fi/b721.html
+4731,HSL,731,Hakaniemi-Korso-Kulomäki,,701,http://aikataulut.hsl.fi/linjat/fi/b731.html
+4731N,HSL,731N,Rautatientori-Kulomäki,,701,http://aikataulut.hsl.fi/linjat/fi/b731N.html
+4734,HSL,734,Jokivarsi-Korso,,701,http://aikataulut.hsl.fi/linjat/fi/b734.html
+4735,HSL,735,Tikkurila as.-Korso-Mikkola,,701,http://aikataulut.hsl.fi/linjat/fi/b735.html
+4736,HSL,736,Tikkurila-Sotunki-Nikinmäki-Leppäkorpi-Korso,,701,http://aikataulut.hsl.fi/linjat/fi/b736.html
+4736B,HSL,736B,Nikinmäki-Leppäkorpi-Korso,,701,http://aikataulut.hsl.fi/linjat/fi/b736B.html
+4739,HSL,739,Rautatientori-Kuninkaanmäki-Nikinmäk-Korso,,701,http://aikataulut.hsl.fi/linjat/fi/b739.html
+5520,HSL,520,Matinkylä (M)-Suurpelto-Leppävaara-Myyrmäki-Martinlaakso,,702,http://aikataulut.hsl.fi/linjat/fi/b520.html
+5530,HSL,530,Matinkylä (M)-Finnoo (M)-Espoon keskus-Myyrmäki,,702,http://aikataulut.hsl.fi/linjat/fi/b530.html
+5583,HSL,583,Aviapolis-Louhela-Perusmäki,,701,http://aikataulut.hsl.fi/linjat/fi/b583.html
+5584,HSL,584,Aviapolis-Louhela-Kalajärvi,,701,http://aikataulut.hsl.fi/linjat/fi/b584.html
+6171,HSL,171,Matinkylä (M)-Masala-Kirkkonummi,,701,http://aikataulut.hsl.fi/linjat/fi/b171.html
+6173,HSL,173,Matinkylä (M)-Masala-Kirkkonummi-Upinniemi,,701,http://aikataulut.hsl.fi/linjat/fi/b173.html
+6243,HSL,243,Espoon keskus-Muurala-Kolmperä-Kolmiranta-Veikkola,,701,http://aikataulut.hsl.fi/linjat/fi/b243.html
+6243V,HSL,243V,Espoon keskus-Muurala-Kolmperä-Veikkola,,701,http://aikataulut.hsl.fi/linjat/fi/b243V.html
+9641,HSL,641,Tikkurila-Leinelä-Hyrylä-Kerava,,701,http://aikataulut.hsl.fi/linjat/fi/b641.html
+9643K,HSL,643K,Hakaniemi-Ruskeasanta-Hyrylä,,701,http://aikataulut.hsl.fi/linjat/fi/b643K.html
+9841,HSL,841,Itäkeskus-Östersundom-Söderkulla-Nikkilä,,701,http://aikataulut.hsl.fi/linjat/fi/b841.html
+9842,HSL,842,Itäkeskus–Söderkulla–Eriksnäs,,701,http://aikataulut.hsl.fi/linjat/fi/b842.html
+9844,HSL,844,Itäkeskus–Söderkulla–Taasjärvi,,701,http://aikataulut.hsl.fi/linjat/fi/b844.html
+9962,HSL,962,Hyrylä-Sula-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b962.html
+9963,HSL,963,Paijala-Hyrylä-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b963.html
+9973,HSL,973,Peijas-Korso-Kannisto-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b973.html
+9975,HSL,975,Kerava as.- Kaleva - Mattilanpuisto,,701,http://aikataulut.hsl.fi/linjat/fi/b975.html
+9977,HSL,977,Kytömaa-Päivölä-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b977.html
+9977V,HSL,977V,Kytömaa-Ylikerava-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b977V.html
+9978K,HSL,978K,Bastukärr-Sorsakorpi-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b978K.html
+9985,HSL,985,Nikkilä-Talma-Keravan asema,,701,http://aikataulut.hsl.fi/linjat/fi/b985.html
