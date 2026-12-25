@@ -46,7 +46,7 @@ def start_thrift_server(spark: SparkSession, port: int = THRIFT_PORT):
 def dbt_binary() -> str:
     found = os.environ.get("DBT_BIN") or shutil.which("dbt")
     if not found:
-        raise RuntimeError("dbt v2 is not on PATH: `uv tool install dbt` (see README)")
+        raise RuntimeError("dbt v2 is not on PATH: `uv tool install dbt` (see docs/details.md)")
     return found
 
 
